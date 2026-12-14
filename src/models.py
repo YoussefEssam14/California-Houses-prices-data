@@ -1,7 +1,6 @@
 from sklearn.linear_model import Lasso , LinearRegression , SGDRegressor
 from .config import  RANDOM_SEED
-from sklearn.dummy import DummyRegressor
-
+from .gradient_descent import  BatchGDRegressor
 
 MODELS = [
     "Linear Regression",
@@ -19,8 +18,8 @@ def get_models(alpha : float = .01 , lr:float = 0.1,sgd_eta0:float = 0.01) -> di
     return {
         "Linear Regression" : LinearRegression(),
         "Lasso (L1)" : Lasso(alpha=alpha,max_iter=10_000),
-        "Batch GD" : DummyRegressor() , # TODO
-        "Batch GD + L1" : DummyRegressor() , # TODO
+        "Batch GD" : BatchGDRegressor(learning_rate=lr,alpha=0.0) ,
+        "Batch GD + L1" : BatchGDRegressor(learning_rate=lr,alpha=alpha) ,
         "SGD" : SGDRegressor(penalty=None,**sgc_common),
         "SGD + L1" : SGDRegressor(penalty="l1",alpha=alpha,**sgc_common),
     }
