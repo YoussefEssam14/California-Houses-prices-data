@@ -1,0 +1,7 @@
+numpy
+pandas
+# set_output was added in scikit-learn 1.2. It makes the preprocessor return a pandas DataFrame with column names instead of a bare NumPy array.
+scikit-learn>=1.2
+matplotlib
+joblib
+jupyter
