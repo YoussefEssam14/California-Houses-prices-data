@@ -5,12 +5,6 @@ import numpy as np
 from .preprocessing import  build_preprocessor
 
 def build_pipeline(estimator , scale_target:bool = True):
-    """preprocessor -> model, optionally wrapped so the target is standardised too.
-        Why scale the target? House values are around 200 000, which makes gradient
-        descent crawl (the intercept has to climb a long way). Wrapping in
-        TransformedTargetRegressor scales y for training and automatically converts
-        predictions back to dollars, so MSE is still reported in real units.
-    """
     pipe = Pipeline([
         ("prep" , build_preprocessor()),
         ("model" , estimator),

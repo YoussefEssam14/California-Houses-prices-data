@@ -3,6 +3,7 @@
 
 # IDE
 .pycharm/
+.idea/
 
 
 # Python cache and build files
