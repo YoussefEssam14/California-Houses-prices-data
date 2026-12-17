@@ -21,6 +21,7 @@ class BatchGDRegressor(BaseEstimator, RegressorMixin):
         self.intercept_ = 0.0
 
         previous_loss = float("inf")
+        history = []
         iters = 0
         for i in range(self.n_iter):
             iters+=1
@@ -51,7 +52,7 @@ class BatchGDRegressor(BaseEstimator, RegressorMixin):
                 0.5 * np.mean(error ** 2)
                 + self.alpha * np.sum(np.abs(self.coef_))
             )
-
+            history.append(loss)
             # Check convergence
             if abs(previous_loss - loss) < self.tol:
                 break
@@ -60,6 +61,8 @@ class BatchGDRegressor(BaseEstimator, RegressorMixin):
 
         self.n_iter_ = iters
         self.n_features_ = n_features
+        self.loss_history_ = history
+
         return self
 
     def predict(self, X):

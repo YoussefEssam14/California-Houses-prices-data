@@ -21,7 +21,7 @@ def evaluate_pipeline(name,fitted_pipeline,splits,fit_time=None) -> pd.DataFrame
     ]:
         rows.append(
             {
-                "mode" : name,
+                "model" : name,
                 "split" : split,
                 **regression_metrics(y,fitted_pipeline.predict(X)),
                 "fit_time_s" : fit_time
